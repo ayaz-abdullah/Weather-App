@@ -1,0 +1,134 @@
+/* Reset and layout */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0f172a; /* Midnight dark background */
+    overflow: hidden;
+}
+
+/* Background glow orbs */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #38bdf8, #818cf8);
+    filter: blur(80px);
+    opacity: 0.15;
+    z-index: -1;
+}
+body::before { top: 15%; left: 20%; }
+body::after { bottom: 15%; right: 20%; }
+
+/* Container */
+.container {
+    background: rgba(30, 41, 59, 0.7); 
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2.5rem 2rem;
+    border-radius: 24px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 360px;
+    text-align: center;
+    transition: border-color 0.4s ease, transform 0.3s ease;
+}
+
+.container:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+    transform: translateY(-2px);
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+/* Input Field */
+#cityInput {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.6);
+    color: #f8fafc;
+    font-size: 1rem;
+    outline: none;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+#cityInput::placeholder {
+    color: #64748b;
+}
+
+#cityInput:focus {
+    border-color: #38bdf8;
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+}
+
+/* Interactive Button */
+.btn {
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+    transform: scale(1.02);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Dynamic Weather Icon Decoration */
+#weatherIcon {
+    filter: drop-shadow(0px 0px 12px rgba(56, 189, 248, 0.5)); /* আইকনের চারপাশে সুন্দর নিয়ন গ্লো */
+    background: rgba(255, 255, 255, 0.05); /* হালকা ব্যাকগ্রাউন্ড */
+    border-radius: 50%;
+    padding: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Text Display Formatting */
+#display {
+    color: #f1f5f9;
+    font-size: 1.4rem; /* লেখার সাইজ একটু বড় করা হয়েছে */
+    font-weight: 600;
+    line-height: 1.6;
+    margin-top: 0.5rem;
+    min-height: 24px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Pop-in animation for both text and icon */
+.pop-in {
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.8) translateY(15px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
