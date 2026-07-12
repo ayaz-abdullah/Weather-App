@@ -1,3 +1,4 @@
+<img width="1279" height="719" alt="Weather-App" src="https://github.com/ayaz300/Weather-App/blob/main/Weather-App.png" />
 # 🌤️ Weather App
 
 A modern and responsive **Weather Application** built using **HTML, CSS, and JavaScript**.
@@ -98,7 +99,7 @@ Follow these steps to run the project locally.
 ## 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/weather-app.git
+git clone https://github.com/ayaz300/weather-app.git
 ```
 
 ---
@@ -228,7 +229,7 @@ https://api.openweathermap.org/data/2.5/weather?q=London&appid=YOUR_API_KEY&unit
 Example:
 
 ```markdown
-![Weather App Screenshot](screenshot.png)
+![Weather App Screenshot](https://github.com/ayaz300/Weather-App/blob/main/Weather-App.png)
 ```
 
 ---
@@ -302,7 +303,7 @@ City not found
 GitHub:
 
 ```
-https://github.com/your-username
+https://github.com/ayaz300
 ```
 
 Portfolio:
